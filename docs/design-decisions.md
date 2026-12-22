@@ -106,13 +106,14 @@ The exception is `GET /v1/datasets/simple`, whose input is just a few numbers.
 **Decision:** two identical environments (the same stacks, with a per-environment
 `env.hcl`). Each deploy publishes an immutable Lambda version, and CodeDeploy moves a `live`
 alias to it: all at once in staging, and as a 10%-for-5-minutes canary in production that
-rolls back if the alias's error alarm fires. Production also waits for an approval.
+rolls back if the alias's error alarm fires. A merge ships all the way without an approval;
+infrastructure changes to production do wait for one.
 
 **Why:** it's the standard way to ship a service safely, at no real cost: staging's
 CloudFront is on its own Free plan, and idle Lambda costs nothing. CodeDeploy's built-in
 Lambda canary is free and replaces what would otherwise be hand-written traffic-shifting
-scripts. The approval lives in GitHub's environment settings, so dropping it (pure CI/CD)
-is a one-line change in personal-infra, with no workflow change.
+scripts. Whether deploys wait for a reviewer is a GitHub environment setting, so requiring
+one is a one-line change in personal-infra, with no workflow change.
 
 **Trade-off:** more moving parts than "terraform apply", and a merge takes about ten
 minutes to reach production. Configuration changes take effect with the next deploy,

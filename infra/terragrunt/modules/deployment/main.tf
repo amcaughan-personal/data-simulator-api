@@ -3,7 +3,7 @@
 # staging, a 10% canary in production). If the alias's error alarm fires during a
 # deployment, CodeDeploy moves the alias back.
 #
-# The role CI deploys as lives in personal-infra (github-ci-roles/data-simulator-api/deploy-*),
+# The role CI deploys as lives in personal-infra (live/repos/data-simulator-api/ci-roles/),
 # so this repo's CI applies can't change who deploys.
 
 data "aws_caller_identity" "current" {}

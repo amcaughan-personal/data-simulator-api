@@ -14,14 +14,14 @@ dependency "api_function" {
   config_path = "../api-function"
 
   mock_outputs                            = { function_name = "data-simulator-api" }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "providers", "show"]
 }
 
 dependency "front_door" {
   config_path = "../front-door"
 
   mock_outputs                            = { url = "https://example.cloudfront.net/" }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "providers", "show"]
 }
 
 inputs = {

@@ -18,7 +18,7 @@ dependency "api_function" {
     function_arn  = "arn:aws:lambda:us-east-2:000000000000:function:data-simulator-api"
     alias_name    = "live"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "providers", "show"]
 }
 
 inputs = {
