@@ -1,7 +1,8 @@
 # Infrastructure
 
-Terragrunt/Terraform for running the API on AWS. Applied manually from the local dev
-container (`.devcontainer/`); state lives in the shared bucket from `personal-infra`.
+Terragrunt/Terraform for running the API on AWS. CI applies it on merge to main: staging, then
+production once approved. Destroys and replacements are applied by hand from the dev container
+(`.devcontainer/`). State lives in the shared bucket from `personal-infra`.
 
 ```
 terragrunt/
@@ -10,7 +11,7 @@ terragrunt/
     api-function/               Lambda + function URL + log group + least-privilege role
     front-door/cloudfront/      CloudFront + WAF on the CloudFront Free flat-rate plan
     circuit-breaker/            alarms + a Lambda that stops the function if it's overused
-    deployment/                 CodeDeploy (canary + rollback) and the role CI deploys as
+    deployment/                 CodeDeploy (canary + rollback); the role CI deploys as is in personal-infra
     github-variables/           publishes the deploy workflow's settings for GitHub (via SSM)
     smoke-test/                 a daily Synthetics canary running the smoke tests (production only)
   live/
@@ -19,7 +20,7 @@ terragrunt/
       front-door/               the public entry point (uses api-function's outputs)
       circuit-breaker/          watches api-function; re-apply api-function to reset it
       deployment/               how code reaches the live alias
-      github-variables/         API_URL, DEPLOY_ROLE_ARN, FUNCTION_NAME as GitHub variables
+      github-variables/         API_URL, FUNCTION_NAME as GitHub variables
     staging/                    the same stacks, with staging's env.hcl
 ```
 
@@ -29,4 +30,4 @@ sends. To try a different front door (e.g. API Gateway), add a module under
 point each environment's `front-door` stack at it.
 
 Code is deployed by the deploy workflow (staging, then a production canary); this tree is
-for infrastructure changes, applied staging first. See [docs/aws.md](../docs/aws.md).
+for infrastructure changes. See [docs/aws.md](../docs/aws.md).

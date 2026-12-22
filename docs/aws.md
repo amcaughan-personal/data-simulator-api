@@ -106,8 +106,7 @@ Every merge to main runs the [deploy workflow](../.github/workflows/deploy.yml):
 ```mermaid
 flowchart LR
     build[Build lambda.zip<br/>once] --> stg[Staging<br/>deploy all at once<br/>smoke test]
-    stg --> gate{Approval<br/>production environment}
-    gate --> canary[Production<br/>10% for 5 min] --> full[100%<br/>smoke test]
+    stg --> canary[Production<br/>10% for 5 min] --> full[100%<br/>smoke test]
     canary -. error alarm .-> back[CodeDeploy moves<br/>the alias back]
 ```
 
@@ -122,9 +121,9 @@ flowchart LR
   and turning it on needs no workflow change.
 - **No stored AWS keys:** each job signs in through GitHub's OIDC provider as its
   environment's deploy role, defined in personal-infra
-  (`github-ci-roles/data-simulator-api/deploy-<environment>`), which also publishes its ARN as
+  (`live/repos/data-simulator-api/ci-roles/deploy-<environment>`), which also publishes its ARN as
   `DEPLOY_ROLE_ARN`. A role trusts only jobs in its own environment, so only
-  `main`, and in production only after approval, can get credentials. It can upload,
+  `main` can get credentials. It can upload,
   publish and deploy that one function, and nothing else.
 - **Rolling back:** re-run an earlier run of the workflow (or let the alarm do it during
   a canary). Versions are immutable, so the old code is still there.

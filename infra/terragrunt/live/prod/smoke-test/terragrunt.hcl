@@ -10,7 +10,7 @@ dependency "front_door" {
   config_path = "../front-door"
 
   mock_outputs                            = { url = "https://example.cloudfront.net/" }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "providers", "show"]
 }
 
 # Production only: staging is exercised by every deploy.

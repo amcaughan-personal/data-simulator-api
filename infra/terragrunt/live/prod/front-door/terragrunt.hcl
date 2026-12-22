@@ -19,7 +19,7 @@ dependency "api_function" {
     function_url_domain = "example.lambda-url.us-east-2.on.aws"
     origin_secret       = "mock"
   }
-  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan", "providers", "show"]
 }
 
 inputs = {
