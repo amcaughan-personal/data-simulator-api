@@ -129,10 +129,10 @@ resources but not delete them; destroys, and the few things listed in
 
 **Why:** a role that can apply Terraform could grant itself anything, so its limits come from
 outside this repo. All of CI's roles are defined in personal-infra: the deploy roles, the
-read-only plan role, and the apply role, which can act only on `data-simulator-api*` resources
-(CloudFront distributions by their `Repo` tag) and can create roles only with a permissions
-boundary capping them at this repo's logs, alias and throttle. A PR here can't widen any of
-them. Deletes are where a mistake costs the most, so they keep a person in the loop.
+read-only plan role, and an apply role each for staging and prod, so a staging apply, which
+waits for no approval, can't change prod. They can act only on `data-simulator-api*` resources
+(CloudFront distributions by their tags) and can create roles only with a permissions boundary
+capping them at this repo's logs, alias and throttle. A PR here can't widen any of them. Deletes are where a mistake costs the most, so they keep a person in the loop.
 
 ## No API keys
 
