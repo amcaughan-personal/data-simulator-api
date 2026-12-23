@@ -194,9 +194,10 @@ environment's `front-door` stack pointed at it. The function stack wouldn't chan
 
 Pull requests that touch `infra/` get the plan as a comment. After merging,
 [terragrunt-apply](../.github/workflows/terragrunt-apply.yml) applies staging, plans prod into
-the run's summary, and applies prod once approved (the `infra-production` environment). Its
-role (personal-infra's `github-ci-apply-data-simulator-api`) can create and change this repo's
-resources but never delete them, and its own roles only with this repo's permissions boundary.
+the run's summary, and applies prod once approved (the `infra-production` environment). Each
+environment has its own role (personal-infra's `github-ci-apply-data-simulator-api-staging` and
+`github-ci-apply-data-simulator-api`), which can create and change that environment's resources
+but never delete them, and create roles only with that environment's permissions boundary.
 
 These still need a hand apply, and stop the CI run if a plan includes them:
 
