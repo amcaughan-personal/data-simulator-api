@@ -1,7 +1,7 @@
 # Examples
 
 Complete specs and the first rows they produce. Each runs on the
-[/docs](https://d1dfbd1pkurhz5.cloudfront.net/docs) page; [Using the API](api.md) explains
+[/docs](https://dugofbkmzxbl.cloudfront.net/docs) page; [Using the API](api.md) explains
 every option.
 
 - [Card transactions](#card-transactions): two profiles, rows at random times
