@@ -157,7 +157,7 @@ resource "aws_pricingplanmanager_subscription" "free" {
   ]
 }
 
-# Other projects (e.g. data-simulator-elt) look the API up by this name instead of copying
+# Other projects (e.g. demo-elt-analytics) look the API up by this name instead of copying
 # its URL, so they follow it if the distribution is ever replaced.
 resource "aws_ssm_parameter" "url" {
   #checkov:skip=CKV2_AWS_34:The value is the API's public URL, not a secret

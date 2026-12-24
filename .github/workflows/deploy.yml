@@ -6,7 +6,7 @@ name: deploy
 #
 # Infrastructure is applied by terragrunt-apply.yml; this only ships code. To roll back,
 # re-run an earlier run of this workflow. Each environment's API_URL and FUNCTION_NAME come
-# from the github-variables stack, and DEPLOY_ROLE_ARN from personal-infra's deploy role stack.
+# from the github-variables stack, and the deploy roles from personal-infra.
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           path: dist
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ secrets.DEPLOY_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-ci-deploy-data-simulator-api-staging
           aws-region: us-east-2
           mask-aws-account-id: true
       - run: scripts/deploy.sh "$FUNCTION_NAME" dist/lambda.zip
@@ -82,7 +82,7 @@ jobs:
           path: dist
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ secrets.DEPLOY_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-ci-deploy-data-simulator-api-production
           aws-region: us-east-2
           mask-aws-account-id: true
       - run: scripts/deploy.sh "$FUNCTION_NAME" dist/lambda.zip
