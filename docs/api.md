@@ -2,7 +2,7 @@
 
 `POST /v1/datasets` takes a JSON spec and returns rows. This page is the reference;
 [Examples](examples.md) walks through complete specs and their output, and the interactive
-docs at [/docs](https://d1dfbd1pkurhz5.cloudfront.net/docs) run them.
+docs at [/docs](https://dugofbkmzxbl.cloudfront.net/docs) run them.
 
 - [How a spec works](#how-a-spec-works): profiles, rows, columns, adjustments
 - [Anomalies](#anomalies)
@@ -119,7 +119,7 @@ The response is a dataset response plus `start` and `window`. CSV works the same
 To test a pipeline without designing a data model, ask for a shape:
 
 ```bash
-curl "https://d1dfbd1pkurhz5.cloudfront.net/v1/datasets/simple?rows=4&columns=4&seed=1" -H "Accept: text/csv"
+curl "https://dugofbkmzxbl.cloudfront.net/v1/datasets/simple?rows=4&columns=4&seed=1" -H "Accept: text/csv"
 ```
 
 ```csv
@@ -150,7 +150,7 @@ Omit `seed` to get a random one; it comes back in the response, so any result ca
 Send `Accept: text/csv` to get CSV instead. The seed, row count and types come back as headers: `X-Seed`, `X-Row-Count` and `X-Column-Types` (`timestamp:timestamp,id:string,amount:number`).
 
 ```bash
-curl -X POST https://d1dfbd1pkurhz5.cloudfront.net/v1/datasets \
+curl -X POST https://dugofbkmzxbl.cloudfront.net/v1/datasets \
   -H "Accept: text/csv" -H "Content-Type: application/json" -d @spec.json > data.csv
 ```
 

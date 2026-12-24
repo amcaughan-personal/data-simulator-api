@@ -4,7 +4,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-live_api_url="${LIVE_API_URL:-https://d1dfbd1pkurhz5.cloudfront.net}"
+live_api_url="${LIVE_API_URL:-https://dugofbkmzxbl.cloudfront.net}"
 
 rm -rf site
 mkdir -p site

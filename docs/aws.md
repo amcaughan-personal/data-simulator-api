@@ -10,7 +10,7 @@ The API runs as a Lambda function behind CloudFront, in two identical environmen
 
 | | Production | Staging |
 |---|---|---|
-| URL | https://d1dfbd1pkurhz5.cloudfront.net | https://d3ede7d9l0upni.cloudfront.net |
+| URL | https://dugofbkmzxbl.cloudfront.net | https://drc9hvs04qfdh.cloudfront.net |
 | Function | `data-simulator-api` | `data-simulator-api-staging` |
 | Reserved concurrency | 2 | 1 |
 | Circuit breaker | 1,000 / 5 min, 20,000 / day | 200 / 5 min, 2,000 / day |
@@ -225,8 +225,8 @@ Provider versions are pinned by committed lock files.
 ## Checking it
 
 ```bash
-curl https://d1dfbd1pkurhz5.cloudfront.net/health                       # {"status":"ok"}
+curl https://dugofbkmzxbl.cloudfront.net/health                       # {"status":"ok"}
 curl -X OPTIONS -H "Origin: https://example.com" \
      -H "Access-Control-Request-Method: POST" -i \
-     https://d1dfbd1pkurhz5.cloudfront.net/v1/datasets                  # 200 + CORS headers
+     https://dugofbkmzxbl.cloudfront.net/v1/datasets                  # 200 + CORS headers
 ```
