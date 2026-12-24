@@ -36,7 +36,7 @@ jobs:
       preview_terragrunt_working_dir: infra/terragrunt/live/prod
       preview_title: "Prod plan (applies after approval)"
     secrets:
-      aws_role_arn: ${{ secrets.APPLY_ROLE_ARN_STAGING }}
+      aws_role_arn: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-ci-apply-data-simulator-api-staging
 
   prod:
     needs: staging
@@ -50,4 +50,4 @@ jobs:
       aws_region: us-east-2
       report_title: "Terragrunt apply: prod"
     secrets:
-      aws_role_arn: ${{ secrets.APPLY_ROLE_ARN }}
+      aws_role_arn: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-ci-apply-data-simulator-api

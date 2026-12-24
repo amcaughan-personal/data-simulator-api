@@ -121,10 +121,9 @@ flowchart LR
   and turning it on needs no workflow change.
 - **No stored AWS keys:** each job signs in through GitHub's OIDC provider as its
   environment's deploy role, defined in personal-infra
-  (`live/repos/data-simulator-api/ci-roles/deploy-<environment>`), which also publishes its ARN as
-  `DEPLOY_ROLE_ARN`. A role trusts only jobs in its own environment, so only
-  `main` can get credentials. It can upload,
-  publish and deploy that one function, and nothing else.
+  (`github-ci-deploy-data-simulator-api-<environment>`). A role trusts only jobs in its own
+  environment, so only `main` can get credentials. It can upload, publish and deploy that one
+  function, and nothing else.
 - **Rolling back:** re-run an earlier run of the workflow (or let the alarm do it during
   a canary). Versions are immutable, so the old code is still there.
 - **Checking the automatic rollback:** start a CodeDeploy deployment between two existing
@@ -182,7 +181,7 @@ those into GitHub environment variables, read in the workflow as `vars.<NAME>`.
 
 Other projects find the API the same way: the `front-door` stack publishes the public URL
 at `/services/data-simulator-api/<environment>/url`, and
-[data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) looks it up
+[demo-elt-analytics](https://github.com/amcaughan-personal/demo-elt-analytics) looks it up
 there rather than copying it.
 
 The front door is its own stack. Another front door (for example API Gateway) would be
