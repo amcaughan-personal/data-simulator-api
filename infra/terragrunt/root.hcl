@@ -34,7 +34,7 @@ remote_state {
   backend = "s3"
 
   config = {
-    bucket       = "amcaughan-tf-state-us-east-2"
+    bucket       = "amcaughan-tf-state-projects-us-east-2"
     key          = "data-simulator-api/${path_relative_to_include()}/terraform.tfstate"
     region       = local.aws_region
     encrypt      = true
