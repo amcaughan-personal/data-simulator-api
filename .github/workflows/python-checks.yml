@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   python:
-    uses: amcaughan-personal/shared-workflows/.github/workflows/python-checks.yml@f37823e61007294197860a5c8aac48acc257bcc3 # v2.10.0
+    uses: amcaughan-personal/shared-workflows/.github/workflows/python-checks.yml@76cad2fdbbac6f4e59c60c0be859dbce64309378 # v2.12.3
